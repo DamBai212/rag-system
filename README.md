@@ -18,7 +18,7 @@ _The question, answer, and sources shown here are from a locally seeded example 
 - a FastAPI app exposing `/ask`, `/sources`, `/ready`, `/health`, and session/token auth endpoints
 - a lightweight browser UI served directly from the API, with answer history and source-scoped search
 - request IDs, structured request logging, and readiness checks for deployment
-- 86 tests covering chunking, indexing, retrieval, generation, auth, rate limiting, and the API layer
+- Tests covering chunking, indexing, retrieval, generation, auth, rate limiting, and the API layer
 
 ## Architecture
 
@@ -70,12 +70,12 @@ Chunking is similarly simple on purpose: `ingestion/chunk_docs.py` splits on fix
 
 ## Quickstart
 
-Verified from a clean clone.
+Verified from a clean clone. Use Python 3.13, the version CI and Docker run; older system interpreters such as 3.9 will fail.
 
 ### 1. Create a virtual environment and install dependencies
 
 ```bash
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -210,7 +210,7 @@ Most hosting platforms inject `PORT` automatically; the entrypoint picks it up w
 PYTHONPATH=. pytest
 ```
 
-All 86 tests run against mocked Elasticsearch/OpenAI clients — no live credentials or network access needed. Tests run automatically on every push and pull request via [GitHub Actions](.github/workflows/tests.yml).
+All tests run against mocked Elasticsearch/OpenAI clients — no live credentials or network access needed. Tests run automatically on every push and pull request via [GitHub Actions](.github/workflows/tests.yml).
 
 ## Example use case
 
@@ -227,3 +227,7 @@ The payoff is faster answers, less dependence on a few people's tribal knowledge
 Implemented: ingestion, indexing, BM25 retrieval with source filtering, grounded generation, a FastAPI service with session/token auth and rate limiting, a browser UI, readiness checks, structured logging, and a CI test suite.
 
 Not yet implemented, and the natural next steps: hosted deployment, and (per the design-decision note above) an optional embedding-based or hybrid retrieval path for queries that don't share vocabulary with the source documents.
+
+## License
+
+[MIT](LICENSE)
